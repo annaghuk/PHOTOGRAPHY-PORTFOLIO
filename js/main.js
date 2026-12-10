@@ -1,13 +1,9 @@
 
 document.addEventListener("DOMContentLoaded", () => {
-  // MOBILE MENU
-  const menuButton = document.querySelector(
-    ".menu-toggle, #menuToggle, [data-menu-toggle]"
-  );
-
-  const navigation = document.querySelector(
-    ".nav-links, .main-nav, #primary-navigation, [data-navigation]"
-  );
+ 
+  // MOBILE MENU — FIXED
+  const menuButton = document.querySelector(".menu-toggle");
+  const navigation = document.querySelector(".main-navigation");
 
   if (menuButton && navigation) {
     menuButton.addEventListener("click", () => {
@@ -15,6 +11,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
       menuButton.classList.toggle("active", isOpen);
       menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Close menu" : "Open menu"
+      );
+
+      const icon = menuButton.querySelector("i");
+      if (icon) {
+        icon.classList.toggle("fa-bars", !isOpen);
+        icon.classList.toggle("fa-xmark", isOpen);
+      }
     });
 
     navigation.querySelectorAll("a").forEach(link => {
@@ -22,6 +28,13 @@ document.addEventListener("DOMContentLoaded", () => {
         navigation.classList.remove("active");
         menuButton.classList.remove("active");
         menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open menu");
+
+        const icon = menuButton.querySelector("i");
+        if (icon) {
+          icon.classList.add("fa-bars");
+          icon.classList.remove("fa-xmark");
+        }
       });
     });
   }
